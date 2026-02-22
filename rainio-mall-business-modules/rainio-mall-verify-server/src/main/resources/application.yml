@@ -1,0 +1,13 @@
+spring:
+  cloud:
+    openfeign:
+      okhttp:
+        enabled: true         # 启用 OkHttp
+      client:
+        config:
+          default:
+            connectTimeout: 3000
+            readTimeout: 3000
+logging:
+  level:
+    root: full

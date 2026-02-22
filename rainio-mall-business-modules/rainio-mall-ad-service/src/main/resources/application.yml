@@ -1,0 +1,13 @@
+seata:
+  registry:
+    type: nacos
+    nacos:
+      server-addr: 192.168.234.128:8848
+      namespace: e1c583d1-6738-4706-b01a-3490ffda843f
+      group: SEATA_GROUP
+      application: seata-server
+  data-source-proxy-mode: AT
+  tx-service-group: default_tx_group
+  service:
+    vgroup-mapping:
+      default_tx_group: default
