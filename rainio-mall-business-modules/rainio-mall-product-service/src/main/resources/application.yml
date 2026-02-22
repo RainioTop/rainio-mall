@@ -1,0 +1,29 @@
+server:
+  port: 8967
+spring:
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://192.168.234.128:3306/rainio_mall_product_db?useUnicode=true&characterEncoding=utf-8&useSSL=true&serverTimezone=UTC&remarks=true&useInformationSchema=true
+    username: root
+    password: root
+seata:
+  registry:
+    type: nacos
+    nacos:
+      server-addr: 192.168.234.128:8848
+      namespace: e1c583d1-6738-4706-b01a-3490ffda843f
+      group: SEATA_GROUP
+      application: seata-server
+  data-source-proxy-mode: AT
+  tx-service-group: default_tx_group
+  service:
+    vgroup-mapping:
+      default_tx_group: default
+redisson:
+  mode: single
+  single:
+    address: redis://192.168.234.128:6379
+  password: 123
+
+

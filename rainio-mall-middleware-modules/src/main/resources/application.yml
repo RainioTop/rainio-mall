@@ -1,0 +1,14 @@
+server:
+  port: 65534
+xxl:
+  job:
+    admin:
+      addresses: http://localhost:8181/xxl-job-admin  # 调度中心地址
+    executor:
+      appname: xxl-job-executor-demo  # 执行器名称（在调度中心注册）
+      address:  # 默认为空，自动注册
+      ip: 127.0.0.1  # 本机IP
+      port: 8811      # 执行器端口（本机服务内嵌的Netty Server端口）
+      logpath: /data/applogs/xxl-job/jobhandler  # 任务日志存储路径
+      logretentiondays: 30
+    accessToken: OdeqAGXvavB3HKsFIzs8yTBqBybdjiCT61CoK0RFcukQqD4XgeUGHSLRfOvpS8Ja # 如果调度中心配置了token，这里需要填写
