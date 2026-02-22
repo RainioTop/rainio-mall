@@ -1,0 +1,37 @@
+server:
+  port: 8989
+spring:
+  data:
+    redis:
+      database: 0
+      host: 192.168.234.128
+      port: 6379
+      password: 123
+      timeout: 10s
+      lettuce:
+        pool:
+          max-active: 200
+          max-wait: '-1ms'
+          max-idle: 10
+          min-idle: 0
+  cloud:
+    gateway:
+      server:
+        webflux:
+          default-filters:
+            - RewritePath=/api/v1/(?<segment>.*), /${segment}
+            - RewritePath=/api/v1, /
+          routes:
+            - id: pay_routh1
+              uri: lb://rainio-mall-ad-service
+              predicates:
+                - Path=/api/v1/carousel/**
+            - id: pay_routh1
+              uri: lb://rainio-mall-user-service
+              predicates:
+                - Path=/api/v1/user/**
+sa-token:
+  exclude-path:
+    - /api/v1/user/register
+    - /api/v1/user/login
+    - /public/**

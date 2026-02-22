@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: rainio-mall-user-service
+  config:
+    import[0]: nacos:rainio-mall-common-service.yaml?group=DEFAULT_GROUP
+    import[1]: nacos:${spring.application.name}.yaml
+    import[2]: classpath:application.yml
+  cloud:
+    nacos:
+      server-addr: 192.168.234.128:8848
+      namespace: 0fa4df31-dc9a-4e2a-a0d3-8e2b02cc59c0
+      group: RAINIO-MALL-USER
+      config:
+        server-addr: ${spring.cloud.nacos.server-addr}
+        namespace: ${spring.cloud.nacos.namespace}
+        group: ${spring.cloud.nacos.group}
+        file-extension: yaml
+        enabled: true
+        refresh-enabled: true
